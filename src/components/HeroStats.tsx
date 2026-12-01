@@ -23,7 +23,7 @@ function CountUp({ value, delay }: { value: number; delay: number }) {
     );
     // Measured from navigation start, like the CSS entrance, so a late hydration stays in sync.
     const startAt = intro * 1000 + delay;
-    const duration = 1400;
+    const duration = 2600;
     let frame = 0;
     const tick = (now: number) => {
       const t = Math.min(1, Math.max(0, (now - startAt) / duration));
@@ -43,7 +43,7 @@ export function HeroStats() {
       {STATS.map((stat, index) => (
         <li key={stat.label}>
           <span className="stat-num" aria-label={`${stat.value}${stat.suffix}`}>
-            <CountUp value={stat.value} delay={700 + index * 120} />
+            <CountUp value={stat.value} delay={700 + index * 200} />
             <span className="stat-suffix" aria-hidden="true">
               {stat.suffix}
             </span>

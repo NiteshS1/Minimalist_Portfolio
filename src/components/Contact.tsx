@@ -69,7 +69,7 @@ export function Contact() {
   const links = [
     { label: "GitHub", note: "Code and side projects", href: profile.github, icon: ArrowUpRight },
     { label: "LinkedIn", note: "Career history", href: profile.linkedin, icon: ArrowUpRight },
-    { label: "X", note: "@INiteshSinghl", href: profile.x, icon: ArrowUpRight },
+    { label: "X", note: "Posts and updates", href: profile.x, icon: ArrowUpRight },
     { label: "Resume", note: "PDF download", href: resume.url, icon: Download, download: true },
   ];
 

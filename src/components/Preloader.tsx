@@ -9,7 +9,7 @@ export function Preloader() {
 
   useEffect(() => {
     // performance.now() counts from navigation start, so a late hydration jumps to the right value.
-    const duration = 1150;
+    const duration = 2450;
     let frame = 0;
     const tick = (now: number) => {
       const progress = Math.min(1, now / duration);
