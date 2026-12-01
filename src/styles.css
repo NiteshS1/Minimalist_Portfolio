@@ -1,0 +1,134 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "./portfolio.css";
+@import "./visuals.css";
+@import "./sections.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-elevated: var(--elevated);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-term: var(--term);
+  --color-cyan: var(--cyan);
+  --color-seal: var(--seal);
+  --color-amber: var(--amber);
+}
+
+/* Light: neutral paper, one blue accent */
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.21 0.006 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.006 265);
+  --elevated: oklch(0.965 0.003 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.006 265);
+  --primary: oklch(0.21 0.006 265);
+  --primary-foreground: oklch(0.985 0.002 260);
+  --secondary: oklch(0.955 0.003 260);
+  --secondary-foreground: oklch(0.21 0.006 265);
+  --muted: oklch(0.955 0.003 260);
+  --muted-foreground: oklch(0.48 0.01 265);
+  --accent: oklch(0.52 0.17 257);
+  --accent-foreground: oklch(0.985 0.002 260);
+  --destructive: oklch(0.56 0.19 27);
+  --destructive-foreground: oklch(0.985 0.002 260);
+  --border: oklch(0.91 0.004 260);
+  --input: oklch(0.91 0.004 260);
+  --ring: oklch(0.52 0.17 257);
+  --term: oklch(0.55 0.13 155);
+  --cyan: oklch(0.52 0.17 257);
+  --seal: oklch(0.52 0.17 257);
+  --amber: oklch(0.75 0.03 260);
+}
+
+/* Dark: near-black graphite */
+.dark {
+  --background: oklch(0.155 0.004 265);
+  --foreground: oklch(0.955 0.003 260);
+  --card: oklch(0.19 0.005 265);
+  --card-foreground: oklch(0.955 0.003 260);
+  --elevated: oklch(0.205 0.005 265);
+  --popover: oklch(0.19 0.005 265);
+  --popover-foreground: oklch(0.955 0.003 260);
+  --primary: oklch(0.955 0.003 260);
+  --primary-foreground: oklch(0.155 0.004 265);
+  --secondary: oklch(0.23 0.005 265);
+  --secondary-foreground: oklch(0.955 0.003 260);
+  --muted: oklch(0.23 0.005 265);
+  --muted-foreground: oklch(0.7 0.008 265);
+  --accent: oklch(0.72 0.13 252);
+  --accent-foreground: oklch(0.155 0.004 265);
+  --destructive: oklch(0.65 0.18 27);
+  --destructive-foreground: oklch(0.955 0.003 260);
+  --border: oklch(0.27 0.005 265);
+  --input: oklch(0.27 0.005 265);
+  --ring: oklch(0.72 0.13 252);
+  --term: oklch(0.74 0.13 155);
+  --cyan: oklch(0.72 0.13 252);
+  --seal: oklch(0.72 0.13 252);
+  --amber: oklch(0.5 0.01 265);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 25%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    /* The intro screen is exempt: it is short, and the site owner wants it on every load. */
+    *:not(.preloader, .preloader *),
+    *:not(.preloader, .preloader *)::before,
+    *:not(.preloader, .preloader *)::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
