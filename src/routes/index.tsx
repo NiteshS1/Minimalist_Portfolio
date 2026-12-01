@@ -15,7 +15,7 @@ import { education, profile, projects } from "@/lib/profile";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nitesh Singh — Full Stack Engineer" },
+      { title: "Nitesh Singh" },
       {
         name: "description",
         content:
