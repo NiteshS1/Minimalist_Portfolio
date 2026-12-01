@@ -1,23 +1,23 @@
-# Terminal, Linux, Samurai Style Portfolio
+# Nitesh Singh
 
-Personal site for Nitesh Singh, a backend-focused full stack engineer in Pune. The page is one long document styled like a Linux terminal: monospace prompts, numbered sections, and a samurai mark beside the hero.
+Personal site for Nitesh Singh, a backend-focused full stack engineer in Pune. One long page: a canvas hero, selected work, experience, skills, a short bio, and contact.
 
 ## What is on the page
 
-- **Home.** A terminal that already ran `whoami` and `cat role.txt`. Type `help` for `about`, `projects`, `experience`, `skills`, `contact`, `clear`, and `reset`.
-- **About.** Short bio, education, and what he is working on now.
-- **Projects.** GTsetu, a Go web builder with an image gallery, a Go email worker, and an expense-analyzer API.
+- **Hero.** A short headline, an intro, a resume download, and four stats. A canvas sits behind the hero. A preloader covers the first load.
+- **Work.** GTsetu is the featured project. Below it: a Go web builder with an image gallery, a Go email worker, and an expense-analyzer API.
 - **Experience.** GTsetu and Caygnus.
-- **Skills.** Languages, data stores, messaging, and infrastructure.
-- **Contact.** Email, LinkedIn, and GitHub, plus a resume download.
+- **Skills.** Languages, backend, data stores, messaging, cloud, observability, AI, and frontend.
+- **About.** A short bio and education.
+- **Contact.** Email (copy to clipboard), LinkedIn, GitHub, X, and a Cal.com booking link. The resume is here too. A clock shows the time in Pune.
 
-The header keeps a path prompt (`~/nitesh`), tracks the section in view, and switches between dark and light. The choice is stored in `localStorage`.
+The header follows the section in view, opens a menu on small screens, and switches between dark and light. Until the visitor chooses, the theme follows the system preference. The choice is stored in `localStorage`.
 
-Copy for the page lives in `src/lib/profile.ts`. The terminal and the sections both read that file.
+Page copy for projects, jobs, skills, education, and contact links lives in `src/lib/profile.ts`. The sections read that file.
 
 ## Stack
 
-TanStack Start and React, Vite, Tailwind CSS, and Nitro for the production server.
+TanStack Start and React 19, Vite, Tailwind CSS, and Nitro for the production server. Vitest covers routing.
 
 ## Development
 
@@ -32,6 +32,9 @@ npm run dev
 | --- | --- |
 | `npm run dev` | Start the dev server |
 | `npm run build` | Production build |
+| `npm run build:dev` | Build in development mode |
 | `npm run preview` | Serve the production build |
-| `npm test` | Run the routing test |
+| `npm test` | Run the routing test once |
+| `npm run test:watch` | Re-run tests when files change |
 | `npm run lint` | Lint the project |
+| `npm run format` | Format with Prettier |
